@@ -34,12 +34,12 @@ python modules/m01_bandits/exercises.py    # 4. experiments -> figures/
 - **The scaffolding fades as you go.** Modules 1–7 give you stubs and tests. From Module 8 on you get a spec
   and acceptance criteria and you start from an empty file, the way research code is actually written.
 
-## Syllabus (~32 weeks at 10–15 h/week)
+## Syllabus (~36 weeks at 10–15 h/week; ~32 if you already have the math)
 
 | # | Module | Weeks | You implement | Project (toward live systems) |
 |---|---|---|---|---|
 | **I** | **Foundations** | | | |
-| 0 | [Toolkit & diagnostic](modules/m00_toolkit/README.md) | 0.5 | setup check, PyTorch warm-ups | — |
+| 0 | [Prerequisites on-ramp](modules/m00_toolkit/README.md) | 4 | 26 exercises: NumPy, probability by simulation, linear algebra, your own autograd engine, PyTorch, a hand-written CartPole controller | — |
 | 1 | [Bandits](modules/m01_bandits/README.md) | 1 | ε-greedy, UCB1, Thompson, gradient bandit, LinUCB | Contextual-bandit recommender **microservice** with propensity logging |
 | 2 | [MDPs & dynamic programming](modules/m02_mdp_dp/README.md) | 1 | policy eval (iterative/exact), PI, VI, contraction | Exact DP for inventory / EV charging + model-misspecification study |
 | 3 | [MC, TD, SARSA, Q-learning](modules/m03_td/README.md) | 1.5 | MC, TD(0), TD(λ), SARSA, Expected SARSA, Q, Double Q | **Your own Gymnasium env** (elevator / traffic / …) |

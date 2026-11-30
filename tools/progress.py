@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MODULES = sorted(p for p in (ROOT / "modules").iterdir() if p.is_dir())
 TITLES = {
-    "m00_toolkit": "Toolkit & diagnostic", "m01_bandits": "Bandits", "m02_mdp_dp": "MDPs & DP",
+    "m00_toolkit": "Prerequisites on-ramp", "m01_bandits": "Bandits", "m02_mdp_dp": "MDPs & DP",
     "m03_td": "MC / TD / Q-learning", "m04_function_approx": "Function approximation", "m05_dqn": "DQN",
     "m06_policy_gradient": "Policy gradients", "m07_ppo": "PPO", "m08_continuous_control": "DDPG / TD3 / SAC",
     "m09_model_based": "Model-based & AlphaZero", "m10_exploration": "Exploration", "m11_offline_rl": "Offline RL & OPE",
