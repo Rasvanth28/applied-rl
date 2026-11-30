@@ -1,0 +1,21 @@
+name: autograder
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # full history so "last update" dates are correct
+      - uses: astral-sh/setup-uv@v5
+      - name: Install (CPU-only torch)
+        run: |
+          uv venv --python 3.12
+          uv pip install -e . --extra-index-url https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match
+      - name: Run every module's tests (incl. end-to-end training)
+        run: .venv/bin/python tools/progress.py --summary "$GITHUB_STEP_SUMMARY"

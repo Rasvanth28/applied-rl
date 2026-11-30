@@ -1,5 +1,7 @@
 # Applied Reinforcement Learning — from Bellman to production
 
+![autograder](../../actions/workflows/autograder.yml/badge.svg) · **[My progress →](PROGRESS.md)** · [Lab journal](journal/)
+
 A graduate-level, implementation-first RL course. It's modelled on MIT 6.7920 (*Reinforcement Learning:
 Foundations & Methods*), Berkeley CS285, Stanford CS234 and the Sutton & Barto / Silver lineage.
 It is built for one goal: **being able to build, invent, deploy and research RL systems that run live.**
