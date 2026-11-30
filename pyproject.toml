@@ -1,0 +1,34 @@
+[project]
+name = "rl-course"
+version = "0.1.0"
+description = "Applied Reinforcement Learning: from Bellman to production"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "numpy>=1.26",
+    "gymnasium[classic-control]>=1.0",
+    "torch>=2.3",
+    "matplotlib>=3.8",
+    "pytest>=8.0",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+# Install when you reach the module that needs it: uv sync --extra <name>
+mujoco = ["gymnasium[mujoco]>=1.0"]           # Module 8
+atari  = ["minatar>=1.0"]                      # Module 5 stretch
+offline = ["minari>=0.5"]                      # Module 11
+marl   = ["pettingzoo>=1.24"]                  # Module 13
+llm    = ["transformers>=4.44", "datasets>=2.20", "accelerate>=0.33"]  # Module 14
+prod   = ["fastapi>=0.110", "uvicorn>=0.29", "onnx>=1.16", "onnxruntime>=1.18", "tensorboard>=2.16"]  # Module 15
+
+[tool.pytest.ini_options]
+markers = ["slow: end-to-end training tests (run with -m slow)"]
+addopts = "-m 'not slow' --import-mode=importlib"
+testpaths = ["modules"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["rlcore"]
