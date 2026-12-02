@@ -23,32 +23,44 @@ import torch.nn as nn
 # ============================================================================ Part A — Python & NumPy  (week 1)
 def running_mean(xs):
     """Mean of the first 1, 2, 3, ... elements.   running_mean([2, 4, 9]) -> [2.0, 3.0, 5.0]
-    Use a plain for-loop and keep a running total. (This is how a bandit tracks an arm's average.)"""
-    raise NotImplementedError
-
+    Use a plain for-loop and keep a running total. (This is how a bandit tracks an arm's average.)""" 
+    running_mean_array = np.cumsum(np.asarray(xs))/np.arange(1,len(xs)+1)
+    return running_mean_array.tolist()
+   
 
 def all_argmax(xs):
     """Indices of ALL maximal elements, in order.   all_argmax([1, 5, 2, 5]) -> [1, 3]
     Hint: max(xs), then a list comprehension with enumerate."""
-    raise NotImplementedError
-
+    arr = np.asarray(xs)
+    return np.flatnonzero(arr == arr.max()).tolist()
+ 
 
 def discounted_sum(rewards, gamma):
     """r0 + γ r1 + γ² r2 + ...     discounted_sum([1, 1, 1], 0.5) -> 1.75
     This number is the 'return' — the thing every RL agent maximises."""
-    raise NotImplementedError
+    G = 0
+    for r in reversed(rewards):
+        G = r + gamma*G
+    return G
+    
 
 
 def one_hot(indices, n):
     """NumPy, no Python loop.  one_hot([2, 0], 3) -> [[0,0,1],[1,0,0]]   shape (len(indices), n)
     Hint: start from np.zeros, then 'fancy indexing': out[np.arange(k), indices] = 1."""
-    raise NotImplementedError
+    one_hot_array = np.zeros((len(indices),n))
+    one_hot_array[np.arange(len(indices)),indices] = 1
+    return one_hot_array
+   
 
 
 def normalize_rows(M):
     """Divide each row by its sum so every row sums to 1 (turns counts into probabilities).
     NumPy broadcasting, no loop. Hint: M.sum(axis=1, keepdims=True) has shape (rows, 1)."""
-    raise NotImplementedError
+    M = np.asarray(M,dtype=float)
+    row_sum = M.sum(axis=1,keepdims=True)
+    normalized = M/row_sum
+    return normalized
 
 
 # ============================================================================ Part B — probability by simulation  (week 2)
