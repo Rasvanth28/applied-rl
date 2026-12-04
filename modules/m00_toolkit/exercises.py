@@ -68,37 +68,58 @@ def estimate_pi(n, rng):
     """Throw n random points into the unit square (rng.random((n, 2))). The fraction landing inside
     the quarter circle x² + y² <= 1 approaches π/4. Return 4 * fraction.
     This is the Monte Carlo idea: estimate an expectation by averaging random samples."""
-    raise NotImplementedError
+    square_points = rng.random((n,2))
+    square_points_square = square_points ** 2
+    square_points_square_sum = square_points_square.sum(axis=1)
+    fraction = (square_points_square_sum <= 1).mean()     
+    return 4*fraction
 
 
 def expectation(values, probs):
     """E[X] = Σ_i p_i x_i  for a discrete random variable."""
+    expected = (values * probs).sum()
+    return expected 
     raise NotImplementedError
 
 
 def variance(values, probs):
     """Var[X] = E[(X - E[X])²] = Σ_i p_i (x_i - μ)²."""
-    raise NotImplementedError
+    var = (probs * ((values - expectation(values,probs))**2)).sum()
+    return var
+   
 
 
 def sample_categorical(probs, n, rng):
     """Draw n samples from a categorical distribution WITHOUT rng.choice.
     Inverse-CDF method: cdf = np.cumsum(probs); draw u ~ Uniform(0,1); the sample is the first index i
     with cdf[i] > u. Vectorised: np.searchsorted(cdf, u, side="right"). Return an int array of length n."""
-    raise NotImplementedError
+    cdf = np.cumsum(probs)
+    u = rng.uniform(low=0.0,high=1.0,size=n)
+    array = np.searchsorted(cdf,u,side="right")
+    return array
+   
 
 
 def beta_posterior(successes, failures, a=1.0, b=1.0):
     """Bayesian coin. Prior Beta(a, b). After observing the data the posterior is
     Beta(a + successes, b + failures). Return (a_new, b_new, posterior_mean) where mean = a/(a+b).
     (Thompson sampling in Module 1 is literally this, once per arm.)"""
-    raise NotImplementedError
+    a_new = a + successes
+    b_new = b + failures
+    mean = a_new/(a_new+b_new)
+    return (a_new,b_new,mean)
+    
 
 
 def expected_max_of_noisy(means, noise_std, n_trials, rng):
     """Simulate: add Gaussian noise (std noise_std) to every mean, take the max, repeat n_trials times,
     return the average max. You'll see it is LARGER than max(means): picking the best of noisy
     estimates is optimistic. This 'maximisation bias' is why Double Q-learning exists (Module 3)."""
+    noise = rng.normal(loc=0,scale=noise_std,size=(n_trials,len(means)))
+    noisy_means = means + noise
+    max_noisy_means = noisy_means.max(axis=1)
+    avg_max_noisy_means = max_noisy_means.mean()
+    return avg_max_noisy_means
     raise NotImplementedError
 
 
@@ -106,8 +127,12 @@ def bootstrap_ci(data, n_boot, rng, alpha=0.05):
     """Bootstrap confidence interval for the mean: resample `data` WITH replacement n_boot times
     (rng.integers for indices), compute each resample's mean, return the (alpha/2, 1-alpha/2) quantiles
     as a tuple (low, high). You'll use this to report every RL result in this course."""
-    raise NotImplementedError
-
+    resample_pos = rng.integers(low=0,high=len(data),size=(n_boot,len(data)))
+    resamples = data[resample_pos]
+    resamples_avg = resamples.mean(axis=1)
+    low,high = np.quantile(resamples_avg,[alpha/2,1-(alpha/2)])
+    return (low,high)
+    
 
 # ============================================================================ Part C — linear algebra  (week 2–3)
 def matvec(A, x):
