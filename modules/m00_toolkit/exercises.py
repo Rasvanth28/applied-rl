@@ -138,26 +138,43 @@ def bootstrap_ci(data, n_boot, rng, alpha=0.05):
 def matvec(A, x):
     """Matrix-vector product with plain Python loops (A is a list of rows). Return a list.
     Entry i is the dot product of row i with x. (Then appreciate that numpy's A @ x does this in C.)"""
-    raise NotImplementedError
-
+    return np.array(A)@np.array(x) 
+    
 
 def stationary_distribution(P, iters=10_000, tol=1e-12):
     """P is a Markov chain's transition matrix: P[i, j] = Pr(next = j | now = i), rows sum to 1.
     Start from the uniform distribution d and repeat d <- d @ P until it stops changing (max abs change
     < tol). The result satisfies d = d P: the long-run fraction of time spent in each state."""
-    raise NotImplementedError
+    n = len(P)
+    d = np.full(shape=n,fill_value = 1/n)
+    for i in range(iters):
+        d_new = d @ P
+        if np.abs(d_new-d).max() < tol:
+            return d_new
+        d = d_new
+    return d
 
 
 def ridge_regression(X, y, lam):
     """Least squares with an L2 penalty:  w = argmin ||X w - y||² + lam ||w||²  has the closed form
     w = (XᵀX + lam I)⁻¹ Xᵀ y.  Use np.linalg.solve(A, b), never np.linalg.inv."""
-    raise NotImplementedError
+    b = X.T @ y
+    A = X.T @ X
+    A += lam * np.eye(X.shape[1])
+    w = np.linalg.solve(A,b)
+    return w
+  
 
 
 def mrp_values(P, r, gamma):
     """Value of every state in a Markov *reward* process: v = r + γ P v  (the Bellman equation!).
     Rearrange to (I - γP) v = r and solve. This one line is the heart of Module 2."""
-    raise NotImplementedError
+    P = np.asarray(P,float)
+    r = np.asarray(r,float)
+    A = np.eye(P.shape[1]) - gamma*P
+    v = np.linalg.solve(A,r)
+    return v
+ 
 
 
 # ============================================================================ Part D — calculus & gradients  (week 3)

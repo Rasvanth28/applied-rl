@@ -1,12 +1,12 @@
 # Progress — Applied Reinforcement Learning
 
-**Autograder: 11/89 tests passing (12%)** · generated 2026-12-04 by `tools/progress.py` · independently re-run on every push in [GitHub Actions](../../actions).
+**Autograder: 15/89 tests passing (17%)** · generated 2026-12-07 by `tools/progress.py` · independently re-run on every push in [GitHub Actions](../../actions).
 
 Legend: ✅ tests + written work done · 🟢 all tests pass · 🟡 in progress · ⬜ not started
 
 | | Module | Tests | Journal | Figures | Last update |
 |---|---|---|---|---|---|
-| 🟡 | [00 · Prerequisites on-ramp](modules/m00_toolkit) | 11/26 | [notes](journal/m00.md) |  | 2026-12-02 |
+| 🟡 | [00 · Prerequisites on-ramp](modules/m00_toolkit) | 15/26 | [notes](journal/m00.md) |  | 2026-12-04 |
 | ⬜ | [01 · Bandits](modules/m01_bandits) | 0/14 |  |  |  |
 | ⬜ | [02 · MDPs & DP](modules/m02_mdp_dp) | 0/7 |  |  |  |
 | ⬜ | [03 · MC / TD / Q-learning](modules/m03_td) | 0/13 |  |  |  |
