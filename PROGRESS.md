@@ -6,7 +6,7 @@ Legend: ✅ tests + written work done · 🟢 all tests pass · 🟡 in progress
 
 | | Module | Tests | Journal | Figures | Last update |
 |---|---|---|---|---|---|
-| 🟡 | [00 · Prerequisites on-ramp](modules/m00_toolkit) | 15/26 | [notes](journal/m00.md) |  | 2026-12-04 |
+| 🟡 | [00 · Prerequisites on-ramp](modules/m00_toolkit) | 15/26 | [notes](journal/m00.md) |  | 2026-12-07 |
 | ⬜ | [01 · Bandits](modules/m01_bandits) | 0/14 |  |  |  |
 | ⬜ | [02 · MDPs & DP](modules/m02_mdp_dp) | 0/7 |  |  |  |
 | ⬜ | [03 · MC / TD / Q-learning](modules/m03_td) | 0/13 |  |  |  |
